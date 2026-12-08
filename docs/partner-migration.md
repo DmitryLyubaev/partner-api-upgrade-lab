@@ -6,13 +6,13 @@ Keep calling `GET /v1/catalogue?page=1&pageSize=2` and pass the returned `nextPa
 
 ## Try v2
 
-Start at `GET /v2/catalogue?pageSize=2`. Pass each response's `nextCursor` back in the `cursor` query parameter, preserving the opaque value and keeping the same page size. Stop at an explicit `nextCursor: null`. The two versions return the same product IDs and names. [v2 contract](../openapi/v2.json)
+Start at `GET /v2/catalogue?pageSize=2`. Omit the `cursor` parameter on the first request. Sending `cursor=` returns HTTP 400. Pass each response's `nextCursor` back in the `cursor` query parameter, preserving the opaque value and keeping the same page size. Stop at an explicit `nextCursor: null`. The two versions return the same product IDs and names. [v2 contract](../openapi/v2.json)
 
 ## Validate before switching
 
 1. Run v2 into a staging file or another disposable destination. Walk every page and check the continuation field as well as the HTTP status.
 2. Compare the full list with a known-good v1 export. For the lab fixture, expect three pages containing 2, 2 and 1 products. The result must contain `P-001` through `P-005`, each exactly once. Treat duplicates, missing IDs or a missing continuation field as a failed validation.
-3. Switch the import job to v2 only after those checks pass. Start the next import with an empty cursor. Keep the tested v1 configuration available for rollback.
+3. Switch the import job to v2 only after those checks pass. Omit `cursor` on the first request of each import. Keep the tested v1 configuration available for rollback.
 
 ## Return to v1 if validation fails
 
