@@ -1,0 +1,8 @@
+Synthetic supplier catalogue | 5 products | page size 2
+1. Reproduce with the legacy client | HTTP 200 | imported P-001, P-002 | 2/5
+2. Inspect the v1 response | items + nextCursor | nextPage missing
+   Candidate Pact | first and final pages: HTTP 200, missing nextPage
+3. Verify the corrected API | v1 Pact passes for the first and final pages
+   Unchanged v1 client | HTTP 200, 200, 200 | imported P-001, P-002, P-003, P-004, P-005 | 5/5
+   Opt-in v2 client | HTTP 200, 200, 200 | imported P-001, P-002, P-003, P-004, P-005 | 5/5
+Upgrade check passed | five unique products from each client

@@ -1,0 +1,60 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Supplier Catalogue v2",
+    "version": "2.0.0",
+    "description": "Opt-in cursor pagination API over the same ordered catalogue."
+  },
+  "paths": {
+    "/v2/catalogue": {
+      "get": {
+        "operationId": "listCatalogueV2",
+        "parameters": [
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": { "type": "integer", "minimum": 1, "maximum": 100, "default": 2 }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Omit on the first request. Copy the last response's opaque nextCursor unchanged on later requests.",
+            "schema": { "type": "string", "minLength": 1 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Products in ascending ID order and their opaque continuation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["items", "nextCursor"],
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": ["id", "name"],
+                        "properties": {
+                          "id": { "type": "string" },
+                          "name": { "type": "string" }
+                        }
+                      }
+                    },
+                    "nextCursor": {
+                      "type": ["string", "null"],
+                      "minLength": 1,
+                      "description": "The next opaque cursor, or explicit null when the import is complete."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "Invalid cursor or page size." }
+        }
+      }
+    }
+  }
+}

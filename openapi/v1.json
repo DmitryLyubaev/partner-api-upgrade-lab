@@ -1,0 +1,59 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Supplier Catalogue v1",
+    "version": "1.0.0",
+    "description": "Stable page-number API for the existing partner client."
+  },
+  "paths": {
+    "/v1/catalogue": {
+      "get": {
+        "operationId": "listCatalogueV1",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": { "type": "integer", "minimum": 1, "maximum": 2147483647, "default": 1 }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": { "type": "integer", "minimum": 1, "maximum": 100, "default": 2 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Products in ascending ID order and their page-number continuation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["items", "nextPage"],
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": ["id", "name"],
+                        "properties": {
+                          "id": { "type": "string" },
+                          "name": { "type": "string" }
+                        }
+                      }
+                    },
+                    "nextPage": {
+                      "type": ["integer", "null"],
+                      "minimum": 1,
+                      "description": "The next page number, or explicit null when the import is complete."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "Invalid page or page size." }
+        }
+      }
+    }
+  }
+}

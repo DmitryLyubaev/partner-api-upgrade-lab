@@ -1,0 +1,18 @@
+{
+  "name": "partner-api-upgrade-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "scripts": {
+    "build": "dotnet build provider/PartnerCatalogue.csproj --configuration Release --nologo && tsc",
+    "test": "npm run build && node --test dist/tests/upgrade.test.js",
+    "demo": "npm run build && node dist/src/demo.js"
+  },
+  "devDependencies": {
+    "@pact-foundation/pact": "17.1.4",
+    "@types/node": "24.19.4",
+    "ajv": "8.20.0",
+    "typescript": "5.9.3"
+  }
+}
